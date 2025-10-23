@@ -1,0 +1,9 @@
+node_modules
+dist
+.turbo
+.next
+coverage
+*.db
+*.log
+pnpm-lock.yaml
+.goudclaude

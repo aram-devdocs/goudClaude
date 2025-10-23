@@ -1,0 +1,36 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "Running pre-push validation..."
+echo ""
+
+# Type checking
+echo "Type checking..."
+pnpm type-check || {
+  echo "Type check failed. Please fix type errors before pushing."
+  exit 1
+}
+
+# Linting
+echo "Linting..."
+pnpm lint || {
+  echo "Lint check failed. Run 'pnpm lint:fix' to fix issues."
+  exit 1
+}
+
+# Format checking
+echo "Checking formatting..."
+pnpm format:check || {
+  echo "Format check failed. Run 'pnpm format' to fix formatting."
+  exit 1
+}
+
+# Building
+echo "Building..."
+pnpm build || {
+  echo "Build failed. Please fix build errors before pushing."
+  exit 1
+}
+
+echo ""
+echo "All validation checks passed. Pushing..."

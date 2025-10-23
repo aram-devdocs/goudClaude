@@ -1,0 +1,33 @@
+{
+  "name": "@goudclaude/cli",
+  "version": "0.1.0",
+  "description": "Interactive CLI for goudClaude orchestrator",
+  "type": "module",
+  "bin": {
+    "goudclaude": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.67.0",
+    "@clack/prompts": "^0.8.2",
+    "@goudclaude/core": "workspace:*",
+    "@goudclaude/session": "workspace:*",
+    "@goudclaude/telemetry": "workspace:*",
+    "@goudclaude/types": "workspace:*",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "nanoid": "^5.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.2"
+  }
+}
